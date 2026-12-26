@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nandhana R — Cybersecurity Engineer | VAPT, Application &amp; Mobile Security</title>
   <meta name="description" content="Portfolio of Nandhana R, Cybersecurity Engineer in Bengaluru. Hands-on experience in penetration testing, vulnerability assessment, web, API, Android and iOS application security.">
@@ -17,11 +19,9 @@
   <meta name="twitter:description" content="VAPT, application security and mobile security portfolio of Nandhana R.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" as="image" href="assets/profile.jpg" fetchpriority="high">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/boot.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -928,6 +928,9 @@
               <textarea id="cf-message" name="message" rows="5" required minlength="10" maxlength="3000" placeholder="Tell me a little about your role, project, or question." aria-describedby="err-message"></textarea>
               <p class="field-error" id="err-message"></p>
             </div>
+
+            <!-- Spam trap: people never see this box. Only bots tick it. -->
+            <input class="hp-field" type="checkbox" name="botcheck" id="cf-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 
             <button class="btn btn-primary btn-send" type="submit" id="cf-submit">
               <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span id="cf-submit-label">Send Message</span>

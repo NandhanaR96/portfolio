@@ -324,6 +324,7 @@
     const fallback = $("#fallback-mail");
     const submitBtn = $("#cf-submit");
     const submitLabel = $("#cf-submit-label");
+    const honeypot = $("#cf-botcheck");
     const formSub = $("#form-sub");
     const endpoint = typeof CONFIG.contactEndpoint === "string" ? CONFIG.contactEndpoint.trim() : "";
     const accessKey = typeof CONFIG.contactAccessKey === "string" ? CONFIG.contactAccessKey.trim() : "";
@@ -455,7 +456,8 @@
         message: fields[3].el.value.trim(),
         from_name: "Nandhana R Portfolio",
         replyto: fields[1].el.value.trim(),
-        botcheck: false,
+        // Spam trap: real people never tick this hidden box.
+        botcheck: Boolean(honeypot && honeypot.checked),
       };
 
       submitBtn.disabled = true;
