@@ -265,17 +265,46 @@
   }
 
   /* ---------- Expandable cards (experience + projects) ---------- */
-  function initToggles() {
-    $$("[data-toggle-card]").forEach((btn) => {
-      const card = document.getElementById(btn.dataset.toggleCard);
-      if (!card) return;
-      const sync = () => btn.setAttribute("aria-expanded", String(card.classList.contains("open")));
-      sync();
-      btn.addEventListener("click", () => {
-        card.classList.toggle("open");
-        sync();
-      });
-    });
+  // Cards start closed. A card opens only when its top part has scrolled up
+  // into the lower-middle of the screen, and closes again when it leaves.
+  // Two thresholds stop fast open/close flapping.
+  function initScrollExpand() {
+    const cards = [$("#exp-1"), $("#exp-2"), ...$$(".project-card")].filter(Boolean);
+    if (!cards.length) return;
+    if (prefersReduced() || !("IntersectionObserver" in window)) {
+      cards.forEach((card) => card.classList.add("open"));
+      return;
+    }
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const vh = window.innerHeight;
+      for (const card of cards) {
+        const rect = card.getBoundingClientRect();
+        const isOpen = card.classList.contains("open");
+        const inZone = rect.top < vh * 0.62 && rect.bottom > vh * 0.2;
+        const gone = rect.bottom < vh * 0.05 || rect.top > vh * 0.88;
+        if (!isOpen && inZone) card.classList.add("open");
+        else if (isOpen && gone) card.classList.remove("open");
+      }
+    }
+    const schedule = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    window.addEventListener("load", schedule);
+    cards.forEach((card) =>
+      card.addEventListener("transitionend", (e) => {
+        if (e.propertyName === "grid-template-rows") schedule();
+      })
+    );
+    update();
   }
 
   /* ---------- Skill tabs ---------- */
@@ -723,7 +752,7 @@
   safe(initReveal);
   safe(initNav);
   safe(initScrollUI);
-  safe(initToggles);
+  safe(initScrollExpand);
   safe(initTabs);
   safe(initCounters);
   safe(initTyping);

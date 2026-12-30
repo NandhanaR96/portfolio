@@ -18,7 +18,7 @@
   <meta name="twitter:title" content="Nandhana R — Cybersecurity Engineer">
   <meta name="twitter:description" content="VAPT, application security and mobile security portfolio of Nandhana R.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="preload" as="image" href="assets/profile.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/profile-cutout.png" fetchpriority="high">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/boot.js"></script>
@@ -192,13 +192,10 @@
           <div class="hero-parallax" data-parallax="0.08">
             <div class="hero-visual" id="hero-visual">
               <div class="portrait-glow" aria-hidden="true"></div>
-              <div class="portrait-wrap">
-                <div class="portrait-ring" aria-hidden="true"></div>
-                <div class="portrait-frame">
-                  <img src="assets/profile.jpg" alt="Portrait of Nandhana R, Cybersecurity Engineer" width="944" height="1104" fetchpriority="high" decoding="async">
-                  <div class="portrait-shade" aria-hidden="true"></div>
-                  <div class="portrait-tag"><span class="dot" aria-hidden="true"></span>VAPT · AppSec · Mobile Security</div>
-                </div>
+              <div class="portrait-wrap" id="portrait-wrap">
+                <canvas class="particle-stage" id="hero-particles" aria-hidden="true"></canvas>
+                <img class="portrait-cutout" id="portrait-cutout" src="assets/profile-cutout.png" alt="Portrait of Nandhana R, Cybersecurity Engineer" width="944" height="1104" fetchpriority="high" decoding="async">
+                <div class="portrait-tag"><span class="dot" aria-hidden="true"></span>VAPT · AppSec · Mobile Security</div>
                 <span class="float-badge fb-1" aria-hidden="true"><svg class="icon"><use href="#i-shield-check"/></svg></span>
                 <span class="float-badge fb-2" aria-hidden="true"><svg class="icon"><use href="#i-terminal"/></svg></span>
                 <span class="float-badge fb-3" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span>
@@ -337,7 +334,7 @@
 
           <article class="timeline-item" data-reveal>
             <span class="timeline-node" aria-hidden="true"><svg class="icon"><use href="#i-briefcase"/></svg></span>
-            <div class="exp-card glass open" id="exp-1">
+            <div class="exp-card glass" id="exp-1">
               <div class="exp-head">
                 <div class="exp-main">
                   <div class="exp-top">
@@ -349,10 +346,6 @@
                     <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>June 2026 – Present</span>
                   </div>
                 </div>
-                <button class="exp-toggle" type="button" aria-expanded="true" aria-controls="exp-1-body" data-toggle-card="exp-1">
-                  <span class="when-closed">View responsibilities</span><span class="when-open">Hide responsibilities</span>
-                  <svg class="icon icon-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
-                </button>
               </div>
               <div class="exp-body" id="exp-1-body">
                 <div class="exp-body-inner">
@@ -389,10 +382,6 @@
                     <span><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>July 2025 – August 2025</span>
                   </div>
                 </div>
-                <button class="exp-toggle" type="button" aria-expanded="false" aria-controls="exp-2-body" data-toggle-card="exp-2">
-                  <span class="when-closed">View responsibilities</span><span class="when-open">Hide responsibilities</span>
-                  <svg class="icon icon-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
-                </button>
               </div>
               <div class="exp-body" id="exp-2-body">
                 <div class="exp-body-inner">
@@ -631,19 +620,6 @@
             </div>
           </div>
         </div>
-
-        <div class="soft-skills glass" data-reveal>
-          <h3><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Soft Skills</h3>
-          <ul class="chip-list">
-            <li>Analytical Thinking</li>
-            <li>Problem-Solving</li>
-            <li>Effective Communication</li>
-            <li>Team Collaboration</li>
-            <li>Critical Thinking</li>
-            <li>Adaptability</li>
-            <li>Continuous Learning</li>
-          </ul>
-        </div>
       </div>
     </section>
 
@@ -657,7 +633,7 @@
         </header>
 
         <div class="projects-grid">
-          <article class="project-card glass open" id="proj-1" data-reveal>
+          <article class="project-card glass" id="proj-1" data-reveal>
             <div class="project-top">
               <span class="project-icon" aria-hidden="true"><svg class="icon"><use href="#i-bot"/></svg></span>
               <span class="project-num" aria-hidden="true">01</span>
@@ -678,10 +654,6 @@
                 </ul>
               </div>
             </div>
-            <button class="exp-toggle project-toggle" type="button" aria-expanded="true" aria-controls="proj-1-details" data-toggle-card="proj-1">
-              <span class="when-closed">View project details</span><span class="when-open">Hide project details</span>
-              <svg class="icon icon-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
-            </button>
           </article>
 
           <article class="project-card glass" id="proj-2" data-reveal style="--d:80ms">
@@ -705,10 +677,6 @@
                 </ul>
               </div>
             </div>
-            <button class="exp-toggle project-toggle" type="button" aria-expanded="false" aria-controls="proj-2-details" data-toggle-card="proj-2">
-              <span class="when-closed">View project details</span><span class="when-open">Hide project details</span>
-              <svg class="icon icon-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
-            </button>
           </article>
 
           <article class="project-card glass" id="proj-3" data-reveal style="--d:160ms">
@@ -732,10 +700,6 @@
                 </ul>
               </div>
             </div>
-            <button class="exp-toggle project-toggle" type="button" aria-expanded="false" aria-controls="proj-3-details" data-toggle-card="proj-3">
-              <span class="when-closed">View project details</span><span class="when-open">Hide project details</span>
-              <svg class="icon icon-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
-            </button>
           </article>
 
           <article class="project-card glass" id="proj-4" data-reveal style="--d:240ms">
@@ -759,10 +723,6 @@
                 </ul>
               </div>
             </div>
-            <button class="exp-toggle project-toggle" type="button" aria-expanded="false" aria-controls="proj-4-details" data-toggle-card="proj-4">
-              <span class="when-closed">View project details</span><span class="when-open">Hide project details</span>
-              <svg class="icon icon-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
-            </button>
           </article>
         </div>
       </div>
@@ -969,6 +929,7 @@
   </button>
 
   <script src="js/config.js"></script>
+  <script src="js/particles.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
