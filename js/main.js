@@ -161,7 +161,7 @@
         if (e.key === "Escape" && menuOpen) setMenu(false, true);
       });
       window.addEventListener("resize", () => {
-        if (menuOpen && window.innerWidth > 1040) setMenu(false, false);
+        if (menuOpen && window.innerWidth > 1120) setMenu(false, false);
       });
     }
 
@@ -194,8 +194,8 @@
     const bar = $("#scroll-progress-bar");
     const topBtn = $("#back-to-top");
     const parallaxEls = $$("[data-parallax]");
-    const fills = [$("#exp-timeline-fill"), $("#edu-timeline-fill")].filter((f) => f && f.parentElement);
-    const sections = ["home", "about", "experience", "skills", "projects", "certifications", "education", "contact"]
+    const fills = [$("#exp-timeline-fill"), $("#edu-timeline-fill"), $("#process-timeline-fill")].filter((f) => f && f.parentElement);
+    const sections = ["home", "about", "experience", "skills", "projects", "services", "certifications", "education", "contact"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     let activeId = "";
@@ -305,6 +305,97 @@
       })
     );
     update();
+  }
+
+  /* ---------- Freelance service cards: View Details ---------- */
+  function initServiceCards() {
+    const cards = $$(".service-card");
+    if (!cards.length) return;
+
+    cards.forEach((card) => {
+      const btn = $(".service-toggle", card);
+      const label = btn ? $(".toggle-label", btn) : null;
+      const details = btn ? document.getElementById(btn.getAttribute("aria-controls")) : null;
+      if (!btn || !details) return;
+      const inner = details.firstElementChild;
+
+      // Height is measured in pixels so the slide animation works inside the
+      // flex card. Once open, height goes back to auto so text can reflow.
+      details.addEventListener("transitionend", (e) => {
+        if (e.propertyName === "height" && card.classList.contains("open")) {
+          details.style.height = "auto";
+        }
+      });
+
+      const setOpen = (open) => {
+        card.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        details.setAttribute("aria-hidden", String(!open));
+        if (label) label.textContent = open ? "Hide Details" : "View Details";
+        if (prefersReduced()) {
+          details.style.height = open ? "auto" : "0px";
+          return;
+        }
+        if (open) {
+          details.style.height = (inner ? inner.scrollHeight : details.scrollHeight) + "px";
+        } else {
+          details.style.height = details.getBoundingClientRect().height + "px";
+          void details.offsetHeight;
+          details.style.height = "0px";
+        }
+      };
+      setOpen(false);
+      btn.addEventListener("click", () => setOpen(!card.classList.contains("open")));
+    });
+  }
+
+  /* ---------- How I Work timeline (accordion steps) ---------- */
+  function initProcessTimeline() {
+    const items = $$(".process-item");
+    if (!items.length) return;
+
+    const setItem = (item, open) => {
+      const head = $(".process-head", item);
+      const body = head ? document.getElementById(head.getAttribute("aria-controls")) : null;
+      if (!head || !body) return;
+      item.classList.toggle("open", open);
+      head.setAttribute("aria-expanded", String(open));
+      body.setAttribute("aria-hidden", String(!open));
+    };
+
+    items.forEach((item, i) => {
+      const head = $(".process-head", item);
+      setItem(item, i === 0);
+      if (!head) return;
+      head.addEventListener("click", () => {
+        const willOpen = !item.classList.contains("open");
+        items.forEach((other) => setItem(other, other === item && willOpen));
+      });
+    });
+  }
+
+  /* ---------- "Request a Quote" links: preselect the service in the form ---------- */
+  function initQuoteLinks() {
+    const select = $("#inq-service");
+    const note = $("#prefill-note");
+    const links = $$("[data-service]");
+    if (!select) return;
+
+    links.forEach((link) => {
+      link.addEventListener("click", () => {
+        const value = link.dataset.service || "";
+        const match = Array.from(select.options).some((o) => o.value === value);
+        if (match) {
+          select.value = value;
+          const wrap = select.closest(".field");
+          if (wrap && wrap.classList.contains("invalid")) wrap.classList.remove("invalid");
+          if (note) {
+            note.textContent = "Selected service: " + value + ". You can change it below.";
+            note.hidden = false;
+          }
+        }
+      });
+    });
   }
 
   /* ---------- Skill tabs ---------- */
@@ -524,6 +615,245 @@
         submitBtn.disabled = false;
         submitBtn.classList.remove("is-loading");
         submitLabel.textContent = "Send Message";
+      }
+    });
+  }
+
+  /* ---------- Freelance project inquiry form ---------- */
+  function initInquiryForm() {
+    const form = $("#inquiry-form");
+    if (!form) return;
+
+    const statusEl = $("#inquiry-status");
+    const fallback = $("#inquiry-fallback");
+    const submitBtn = $("#inq-submit");
+    const submitLabel = $("#inq-submit-label");
+    const honeypot = $("#inq-botcheck");
+    const formSub = $("#inquiry-sub");
+    const note = $("#prefill-note");
+    const endpoint = typeof CONFIG.contactEndpoint === "string" ? CONFIG.contactEndpoint.trim() : "";
+    const accessKey = typeof CONFIG.contactAccessKey === "string" ? CONFIG.contactAccessKey.trim() : "";
+    const canSend = Boolean(endpoint && accessKey);
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const URL_RE = /^https?:\/\/[^\s/$.?#].[^\s]*$/i;
+
+    const fields = [
+      {
+        key: "name",
+        el: $("#inq-name"),
+        err: $("#err-inq-name"),
+        validate: (v) => (v.trim().length >= 2 ? "" : "Please enter your full name (at least 2 characters)."),
+      },
+      {
+        key: "email",
+        el: $("#inq-email"),
+        err: $("#err-inq-email"),
+        validate: (v) => (EMAIL_RE.test(v.trim()) ? "" : "Please enter a valid email address."),
+      },
+      {
+        key: "service",
+        el: $("#inq-service"),
+        err: $("#err-inq-service"),
+        validate: (v) => (v.trim() ? "" : "Please select the service you need."),
+      },
+      {
+        key: "website",
+        el: $("#inq-website"),
+        err: $("#err-inq-website"),
+        validate: (v) => (!v.trim() || URL_RE.test(v.trim()) ? "" : "Please enter a full URL that starts with http:// or https://."),
+      },
+      {
+        key: "timeline",
+        el: $("#inq-timeline"),
+        err: $("#err-inq-timeline"),
+        validate: (v) => (v.trim() ? "" : "Please select an expected timeline."),
+      },
+      {
+        key: "description",
+        el: $("#inq-description"),
+        err: $("#err-inq-description"),
+        validate: (v) => (v.trim().length >= 10 ? "" : "Please describe your project (at least 10 characters)."),
+      },
+    ].filter((f) => f.el && f.err);
+    const companyEl = $("#inq-company");
+
+    if (formSub) {
+      formSub.textContent = canSend
+        ? "Fill in the fields below and press Send Inquiry. Your inquiry goes to nnandhana96@gmail.com."
+        : "Fill in the fields below. Online sending is not set up yet, so you will get a ready-to-send email draft instead.";
+    }
+
+    function setFieldError(field, msg) {
+      const wrap = field.el.closest(".field");
+      if (wrap) wrap.classList.toggle("invalid", Boolean(msg));
+      field.err.textContent = msg || "";
+      if (msg) field.el.setAttribute("aria-invalid", "true");
+      else field.el.removeAttribute("aria-invalid");
+    }
+
+    function validateField(field) {
+      const msg = field.validate(field.el.value);
+      setFieldError(field, msg);
+      return !msg;
+    }
+
+    function setStatus(type, text) {
+      if (!statusEl) return;
+      statusEl.className = "form-status show " + type;
+      statusEl.textContent = text;
+    }
+
+    function clearStatus() {
+      if (!statusEl) return;
+      statusEl.className = "form-status";
+      statusEl.textContent = "";
+    }
+
+    function values() {
+      const data = {};
+      fields.forEach((f) => {
+        data[f.key] = f.el.value.trim();
+      });
+      data.company = companyEl ? companyEl.value.trim() : "";
+      return data;
+    }
+
+    function buildMailto() {
+      const d = values();
+      const subject = "Freelance inquiry: " + d.service + " — " + d.name;
+      const lines = [
+        "Full Name: " + d.name,
+        "Email: " + d.email,
+        "Company: " + (d.company || "Not provided"),
+        "Service Required: " + d.service,
+        "Website / Application URL: " + (d.website || "Not provided"),
+        "Expected Timeline: " + d.timeline,
+        "",
+        "Project Description:",
+        d.description,
+      ];
+      return (
+        "mailto:nnandhana96@gmail.com?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(lines.join("\n"))
+      );
+    }
+
+    function showFallback() {
+      if (!fallback) return;
+      fallback.href = buildMailto();
+      fallback.hidden = false;
+    }
+
+    function hideFallback() {
+      if (fallback) fallback.hidden = true;
+    }
+
+    fields.forEach((field) => {
+      const markInvalid = field.el.closest(".field").classList.contains("invalid");
+      const evt = field.el.tagName === "SELECT" ? "change" : "input";
+      field.el.addEventListener("blur", () => {
+        if (field.el.value.trim() !== "" || markInvalid) validateField(field);
+      });
+      field.el.addEventListener(evt, () => {
+        if (field.el.closest(".field").classList.contains("invalid")) validateField(field);
+      });
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearStatus();
+      hideFallback();
+
+      let firstInvalid = null;
+      let valid = true;
+      fields.forEach((field) => {
+        if (!validateField(field)) {
+          valid = false;
+          if (!firstInvalid) firstInvalid = field.el;
+        }
+      });
+
+      if (!valid) {
+        setStatus("error", "Please fix the highlighted fields and try again.");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      // No backend configured: validate, be honest, and offer a real mailto action.
+      if (!canSend) {
+        setStatus(
+          "info",
+          "Online sending is not set up yet, so your inquiry was not sent. Use the button below to open a ready-to-send draft in your email app (nnandhana96@gmail.com)."
+        );
+        showFallback();
+        return;
+      }
+
+      const d = values();
+      const payload = {
+        access_key: accessKey,
+        name: d.name,
+        email: d.email,
+        company: d.company || "Not provided",
+        service: d.service,
+        website: d.website || "Not provided",
+        timeline: d.timeline,
+        subject: "Freelance inquiry: " + d.service + " — " + d.name,
+        message: [
+          "Full Name: " + d.name,
+          "Email: " + d.email,
+          "Company: " + (d.company || "Not provided"),
+          "Service Required: " + d.service,
+          "Website / Application URL: " + (d.website || "Not provided"),
+          "Expected Timeline: " + d.timeline,
+          "",
+          "Project Description:",
+          d.description,
+        ].join("\n"),
+        from_name: "Nandhana R Portfolio",
+        replyto: d.email,
+        // Spam trap: real people never tick this hidden box.
+        botcheck: Boolean(honeypot && honeypot.checked),
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.classList.add("is-loading");
+      submitLabel.textContent = "Sending…";
+      setStatus("info", "Sending your inquiry…");
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || data.success !== true) {
+          throw new Error((data && data.message) || "Request failed with status " + res.status);
+        }
+
+        clearStatus();
+        setStatus("success", "Thank you! Your inquiry was sent to Nandhana. She will reply to the email address you shared.");
+        form.reset();
+        fields.forEach((field) => setFieldError(field, ""));
+        if (note) note.hidden = true;
+      } catch (err) {
+        setStatus(
+          "error",
+          "Your inquiry could not be sent right now. Please try again, or use the button below to send it from your email app."
+        );
+        showFallback();
+      } finally {
+        clearTimeout(timer);
+        submitBtn.disabled = false;
+        submitBtn.classList.remove("is-loading");
+        submitLabel.textContent = "Send Inquiry";
       }
     });
   }
@@ -753,10 +1083,14 @@
   safe(initNav);
   safe(initScrollUI);
   safe(initScrollExpand);
+  safe(initServiceCards);
+  safe(initProcessTimeline);
+  safe(initQuoteLinks);
   safe(initTabs);
   safe(initCounters);
   safe(initTyping);
   safe(initContactForm);
+  safe(initInquiryForm);
   safe(initParticles);
   safe(initCursor);
   safe(initHeroTilt);

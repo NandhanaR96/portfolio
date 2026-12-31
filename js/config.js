@@ -1,8 +1,8 @@
 /* ==========================================================================
    Portfolio configuration
    --------------------------------------------------------------------------
-   Contact form — Web3Forms (https://web3forms.com)
-     The form sends messages through Web3Forms, which emails them to the
+   Contact form + freelance inquiry form — Web3Forms (https://web3forms.com)
+     Both forms send messages through Web3Forms, which emails them to the
      address that owns the access key (use nnandhana96@gmail.com).
 
      contactAccessKey:

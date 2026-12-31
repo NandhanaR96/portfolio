@@ -81,6 +81,8 @@
     <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
     <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="m8.7 13.5-1.7 7 5-2.7 5 2.7-1.7-7"/><path d="m9.8 9 1.6 1.6 3-3.2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 17H10l-5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 5Z"/><path d="M8 10h8M8 13h5"/></symbol>
   </svg>
 
   <!-- Background layers -->
@@ -107,11 +109,13 @@
         <a href="#experience" data-nav="experience">Experience</a>
         <a href="#skills" data-nav="skills">Skills</a>
         <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#services" data-nav="services">Services</a>
         <a href="#certifications" data-nav="certifications">Certifications</a>
         <a href="#education" data-nav="education">Education</a>
-        <a href="#contact" class="nav-link-cta" data-nav="contact">Contact</a>
+        <a href="#contact" data-nav="contact">Contact</a>
       </nav>
       <div class="nav-actions">
+        <a class="nav-hire" href="#project-inquiry"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Hire Me</span></a>
         <a class="nav-resume" href="assets/resume.pdf" download="Nandhana_R_Cybersecurity_Engineer_Resume.pdf" title="Download resume (PDF)">
           <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Resume</span>
         </a>
@@ -131,11 +135,13 @@
       <a class="m-link" href="#experience" data-nav="experience" style="--i:2"><span><span class="m-num">03</span>Experience</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       <a class="m-link" href="#skills" data-nav="skills" style="--i:3"><span><span class="m-num">04</span>Skills</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       <a class="m-link" href="#projects" data-nav="projects" style="--i:4"><span><span class="m-num">05</span>Projects</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-      <a class="m-link" href="#certifications" data-nav="certifications" style="--i:5"><span><span class="m-num">06</span>Certifications</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-      <a class="m-link" href="#education" data-nav="education" style="--i:6"><span><span class="m-num">07</span>Education</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-      <a class="m-link m-link-cta" href="#contact" data-nav="contact" style="--i:7"><span><span class="m-num">08</span>Contact</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="m-link" href="#services" data-nav="services" style="--i:5"><span><span class="m-num">06</span>Services</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="m-link" href="#certifications" data-nav="certifications" style="--i:6"><span><span class="m-num">07</span>Certifications</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="m-link" href="#education" data-nav="education" style="--i:7"><span><span class="m-num">08</span>Education</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="m-link m-link-cta" href="#contact" data-nav="contact" style="--i:8"><span><span class="m-num">09</span>Contact</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
     </nav>
     <div class="mobile-actions">
+      <a class="btn btn-primary" href="#project-inquiry"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg>Hire Me</a>
       <a class="btn btn-outline" href="assets/resume.pdf" download="Nandhana_R_Cybersecurity_Engineer_Resume.pdf">
         <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download Resume
       </a>
@@ -156,6 +162,7 @@
         <div class="hero-copy">
           <div class="hero-topline" data-reveal>
             <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Open to opportunities</span>
+            <span class="status-pill status-pill-freelance"><span class="status-dot" aria-hidden="true"></span>Available for Freelance Projects</span>
             <span class="hero-location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Bengaluru, Karnataka, India</span>
           </div>
 
@@ -172,7 +179,8 @@
           <p class="hero-intro" data-reveal style="--d:260ms">Cybersecurity Engineer with hands-on experience in penetration testing, vulnerability assessment, and application security. I find security gaps across web, Android and iOS apps, APIs, and networks, then help teams fix them with clear reports and verified retests.</p>
 
           <div class="hero-actions" data-reveal style="--d:320ms">
-            <a class="btn btn-primary" href="#projects">Explore My Portfolio <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn-primary btn-hire" href="#project-inquiry"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg>Hire Me <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn-outline" href="#projects">Explore My Portfolio <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
             <a class="btn btn-outline" href="assets/resume.pdf" download="Nandhana_R_Cybersecurity_Engineer_Resume.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download Resume</a>
             <a class="btn btn-ghost" href="#contact">Let's Connect</a>
           </div>
@@ -728,11 +736,338 @@
       </div>
     </section>
 
-    <!-- ================= CERTIFICATIONS ================= -->
-    <section id="certifications" class="section" aria-labelledby="certifications-title">
+    <!-- ================= FREELANCE SERVICES ================= -->
+    <section id="services" class="section" aria-labelledby="services-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="section-kicker"><span class="k-num">05</span> Certifications</p>
+          <p class="section-kicker"><span class="k-num">05</span> Freelance Services</p>
+          <h2 id="services-title" class="section-title">Security testing, <span class="grad-text">available for your project.</span></h2>
+          <p class="section-sub">Choose a service to see what it covers. Every engagement starts with a defined scope and written authorization.</p>
+        </header>
+
+        <div class="services-grid">
+          <article class="service-card glass" id="svc-1" data-reveal>
+            <div class="project-top">
+              <span class="project-icon" aria-hidden="true"><svg class="icon"><use href="#i-globe"/></svg></span>
+              <span class="project-num" aria-hidden="true">01</span>
+            </div>
+            <p class="project-kicker">Web Applications</p>
+            <h3>Web Application Penetration Testing</h3>
+            <p class="project-summary">Manual security testing of your website or web application. I look for real weaknesses such as broken access control, injection, unsafe authentication, and misconfiguration.</p>
+            <ul class="tech-tags" aria-label="Tools and focus">
+              <li>Burp Suite</li><li>Nuclei</li><li>Nikto</li><li>OWASP Top 10</li>
+            </ul>
+            <div class="service-details" id="svc-1-details">
+              <div class="service-details-inner">
+                <h4>What the assessment covers</h4>
+                <ul class="exp-list">
+                  <li>Authentication, session management, and access control checks.</li>
+                  <li>Input validation, injection, and business logic testing.</li>
+                  <li>Security headers, cookies, TLS, and server configuration review.</li>
+                  <li>Clear findings with proof, risk, and remediation steps.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="service-actions">
+              <button class="btn btn-ghost btn-sm service-toggle" type="button" aria-expanded="false" aria-controls="svc-1-details"><span class="toggle-label">View Details</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+              <a class="btn btn-outline btn-sm" href="#project-inquiry" data-service="Web Application Penetration Testing">Request a Quote</a>
+            </div>
+          </article>
+
+          <article class="service-card glass" id="svc-2" data-reveal style="--d:70ms">
+            <div class="project-top">
+              <span class="project-icon" aria-hidden="true"><svg class="icon"><use href="#i-smartphone"/></svg></span>
+              <span class="project-num" aria-hidden="true">02</span>
+            </div>
+            <p class="project-kicker">Android &amp; iOS</p>
+            <h3>Android &amp; iOS Application Security Testing</h3>
+            <p class="project-summary">Security testing of your mobile apps on real devices. I check how the app stores data, handles traffic, and protects its logic on Android and iOS.</p>
+            <ul class="tech-tags" aria-label="Platforms and focus">
+              <li>Android</li><li>iOS</li><li>Burp Suite</li><li>Mobile Security</li>
+            </ul>
+            <div class="service-details" id="svc-2-details">
+              <div class="service-details-inner">
+                <h4>What the assessment covers</h4>
+                <ul class="exp-list">
+                  <li>Local data storage, keychain and keystore usage, and backup exposure.</li>
+                  <li>Network traffic interception and TLS configuration checks.</li>
+                  <li>Authentication, root and jailbreak checks, and reverse engineering review.</li>
+                  <li>Platform-specific findings with practical fixes for developers.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="service-actions">
+              <button class="btn btn-ghost btn-sm service-toggle" type="button" aria-expanded="false" aria-controls="svc-2-details"><span class="toggle-label">View Details</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+              <a class="btn btn-outline btn-sm" href="#project-inquiry" data-service="Android &amp; iOS Application Security Testing">Request a Quote</a>
+            </div>
+          </article>
+
+          <article class="service-card glass" id="svc-3" data-reveal style="--d:140ms">
+            <div class="project-top">
+              <span class="project-icon" aria-hidden="true"><svg class="icon"><use href="#i-plug"/></svg></span>
+              <span class="project-num" aria-hidden="true">03</span>
+            </div>
+            <p class="project-kicker">APIs</p>
+            <h3>API Security Testing</h3>
+            <p class="project-summary">Security testing of your REST or GraphQL APIs. I check whether users can reach data or actions they should not, and whether the API leaks more than it should.</p>
+            <ul class="tech-tags" aria-label="Focus areas">
+              <li>REST APIs</li><li>Authentication</li><li>Access Control</li><li>Burp Suite</li>
+            </ul>
+            <div class="service-details" id="svc-3-details">
+              <div class="service-details-inner">
+                <h4>What the assessment covers</h4>
+                <ul class="exp-list">
+                  <li>Broken object and function level authorization (BOLA, BFLA).</li>
+                  <li>Token handling, session expiry, and authentication weaknesses.</li>
+                  <li>Mass assignment, injection, and unsafe data exposure.</li>
+                  <li>Rate limiting, error handling, and information leakage.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="service-actions">
+              <button class="btn btn-ghost btn-sm service-toggle" type="button" aria-expanded="false" aria-controls="svc-3-details"><span class="toggle-label">View Details</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+              <a class="btn btn-outline btn-sm" href="#project-inquiry" data-service="API Security Testing">Request a Quote</a>
+            </div>
+          </article>
+
+          <article class="service-card glass" id="svc-4" data-reveal>
+            <div class="project-top">
+              <span class="project-icon" aria-hidden="true"><svg class="icon"><use href="#i-network"/></svg></span>
+              <span class="project-num" aria-hidden="true">04</span>
+            </div>
+            <p class="project-kicker">Networks</p>
+            <h3>Network Security Assessment</h3>
+            <p class="project-summary">A review of your network from an attacker's view. I map live hosts and services, then look for weak configurations and known vulnerabilities.</p>
+            <ul class="tech-tags" aria-label="Tools and focus">
+              <li>Nmap</li><li>Nessus</li><li>Wireshark</li><li>TCP/IP</li>
+            </ul>
+            <div class="service-details" id="svc-4-details">
+              <div class="service-details-inner">
+                <h4>What the assessment covers</h4>
+                <ul class="exp-list">
+                  <li>Host discovery, port scanning, and service enumeration.</li>
+                  <li>Misconfiguration and missing patch checks on exposed services.</li>
+                  <li>Review of firewall, IDS/IPS, and network monitoring controls.</li>
+                  <li>Findings ranked by risk, with clear hardening steps.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="service-actions">
+              <button class="btn btn-ghost btn-sm service-toggle" type="button" aria-expanded="false" aria-controls="svc-4-details"><span class="toggle-label">View Details</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+              <a class="btn btn-outline btn-sm" href="#project-inquiry" data-service="Network Security Assessment">Request a Quote</a>
+            </div>
+          </article>
+
+          <article class="service-card glass" id="svc-5" data-reveal style="--d:70ms">
+            <div class="project-top">
+              <span class="project-icon" aria-hidden="true"><svg class="icon"><use href="#i-radar"/></svg></span>
+              <span class="project-num" aria-hidden="true">05</span>
+            </div>
+            <p class="project-kicker">Security Health Check</p>
+            <h3>Vulnerability Assessment</h3>
+            <p class="project-summary">A broad security review of your web app, mobile app, API, or network. I combine scanning with manual checks and hand you a ranked list of what to fix first.</p>
+            <ul class="tech-tags" aria-label="Tools and focus">
+              <li>Nessus</li><li>Nuclei</li><li>Nikto</li><li>Risk Rating</li>
+            </ul>
+            <div class="service-details" id="svc-5-details">
+              <div class="service-details-inner">
+                <h4>What the assessment covers</h4>
+                <ul class="exp-list">
+                  <li>Automated scanning with manual validation to remove false positives.</li>
+                  <li>Checks across web, mobile, API, or network targets you choose.</li>
+                  <li>Severity, impact, and a short fix for each finding.</li>
+                  <li>A summary you can share with your team or management.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="service-actions">
+              <button class="btn btn-ghost btn-sm service-toggle" type="button" aria-expanded="false" aria-controls="svc-5-details"><span class="toggle-label">View Details</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+              <a class="btn btn-outline btn-sm" href="#project-inquiry" data-service="Vulnerability Assessment">Request a Quote</a>
+            </div>
+          </article>
+
+          <article class="service-card glass" id="svc-6" data-reveal style="--d:140ms">
+            <div class="project-top">
+              <span class="project-icon" aria-hidden="true"><svg class="icon"><use href="#i-file"/></svg></span>
+              <span class="project-num" aria-hidden="true">06</span>
+            </div>
+            <p class="project-kicker">Reports &amp; Verification</p>
+            <h3>Security Reporting &amp; Remediation Retesting</h3>
+            <p class="project-summary">Clear security reports your developers can act on. After fixes are made, I retest each finding and confirm what is closed and what still needs work.</p>
+            <ul class="tech-tags" aria-label="Focus areas">
+              <li>Technical Reports</li><li>Remediation Guidance</li><li>Retesting</li>
+            </ul>
+            <div class="service-details" id="svc-6-details">
+              <div class="service-details-inner">
+                <h4>What the assessment covers</h4>
+                <ul class="exp-list">
+                  <li>Findings with severity, impact, evidence, and reproduction steps.</li>
+                  <li>Practical remediation guidance for developers.</li>
+                  <li>Retest of reported findings against the approved fixes.</li>
+                  <li>A final retest status for each finding.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="service-actions">
+              <button class="btn btn-ghost btn-sm service-toggle" type="button" aria-expanded="false" aria-controls="svc-6-details"><span class="toggle-label">View Details</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+              <a class="btn btn-outline btn-sm" href="#project-inquiry" data-service="Security Reporting &amp; Remediation Retesting">Request a Quote</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW I WORK ================= -->
+    <section id="process" class="section section-alt" aria-labelledby="process-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-kicker"><span class="k-num">06</span> How I Work</p>
+          <h2 id="process-title" class="section-title">From first call to <span class="grad-text">verified fixes.</span></h2>
+          <p class="section-sub">Five clear steps. Open a step to see what happens and what you receive.</p>
+        </header>
+
+        <div class="timeline process-timeline" id="process-timeline" data-reveal>
+          <div class="timeline-track" aria-hidden="true"><span class="timeline-fill" id="process-timeline-fill"></span></div>
+
+          <article class="timeline-item process-item">
+            <span class="timeline-node" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+            <div class="process-card glass">
+              <button class="process-head" type="button" aria-expanded="false" aria-controls="process-1-body">
+                <span class="process-num" aria-hidden="true">01</span>
+                <span class="process-title">Initial Discussion</span>
+                <svg class="icon process-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+              <div class="process-body" id="process-1-body">
+                <div class="process-body-inner"><p>We talk about your product, your security goals, and any deadlines or rules. You do not need a full technical brief. A short description of the target is enough to start.</p></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item process-item">
+            <span class="timeline-node" aria-hidden="true"><svg class="icon"><use href="#i-file"/></svg></span>
+            <div class="process-card glass">
+              <button class="process-head" type="button" aria-expanded="false" aria-controls="process-2-body">
+                <span class="process-num" aria-hidden="true">02</span>
+                <span class="process-title">Scope Definition and Authorization</span>
+                <svg class="icon process-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+              <div class="process-body" id="process-2-body">
+                <div class="process-body-inner"><p>We agree on the targets, test types, time window, and limits. You provide written authorization before any testing starts. You also get a quote for your approval.</p></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item process-item">
+            <span class="timeline-node" aria-hidden="true"><svg class="icon"><use href="#i-search"/></svg></span>
+            <div class="process-card glass">
+              <button class="process-head" type="button" aria-expanded="false" aria-controls="process-3-body">
+                <span class="process-num" aria-hidden="true">03</span>
+                <span class="process-title">Security Assessment</span>
+                <svg class="icon process-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+              <div class="process-body" id="process-3-body">
+                <div class="process-body-inner"><p>I test the agreed targets with manual checks and selected tools. Each possible finding is checked by hand. I keep notes and evidence, and I tell you at once if I find a critical risk.</p></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item process-item">
+            <span class="timeline-node" aria-hidden="true"><svg class="icon"><use href="#i-shield-alert"/></svg></span>
+            <div class="process-card glass">
+              <button class="process-head" type="button" aria-expanded="false" aria-controls="process-4-body">
+                <span class="process-num" aria-hidden="true">04</span>
+                <span class="process-title">Vulnerability Reporting</span>
+                <svg class="icon process-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+              <div class="process-body" id="process-4-body">
+                <div class="process-body-inner"><p>You receive a written report. Each finding shows the severity, the impact, the evidence, and clear steps to fix it. I can walk your team through the report on a call.</p></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item process-item">
+            <span class="timeline-node" aria-hidden="true"><svg class="icon"><use href="#i-refresh"/></svg></span>
+            <div class="process-card glass">
+              <button class="process-head" type="button" aria-expanded="false" aria-controls="process-5-body">
+                <span class="process-num" aria-hidden="true">05</span>
+                <span class="process-title">Remediation Validation and Retesting</span>
+                <svg class="icon process-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </button>
+              <div class="process-body" id="process-5-body">
+                <div class="process-body-inner"><p>After your team applies fixes, I retest the reported findings. I mark each one as fixed, partly fixed, or open, and note any new risk found during the retest.</p></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ENGAGEMENT OPTIONS ================= -->
+    <section id="engagement" class="section" aria-labelledby="engagement-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-kicker"><span class="k-num">07</span> Engagement Options</p>
+          <h2 id="engagement-title" class="section-title">Pick the level of <span class="grad-text">testing you need.</span></h2>
+          <p class="section-sub">Every project is quoted after scope is agreed. No fixed prices and no hidden add-ons.</p>
+        </header>
+
+        <div class="engagement-grid">
+          <article class="engagement-card glass card-hover" data-reveal>
+            <span class="engagement-icon" aria-hidden="true"><svg class="icon"><use href="#i-search"/></svg></span>
+            <h3>Basic Vulnerability Assessment</h3>
+            <p class="engagement-text">A focused check for small websites, apps, or a single target. Good for a first security review or a pre-launch check.</p>
+            <ul class="engagement-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>One agreed target</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Scanning plus manual checks</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Written report with fix steps</li>
+            </ul>
+            <a class="btn btn-outline btn-sm engagement-btn" href="#project-inquiry" data-service="Basic Vulnerability Assessment">Request a Quote <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </article>
+
+          <article class="engagement-card glass card-hover" data-reveal style="--d:70ms">
+            <span class="engagement-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield-check"/></svg></span>
+            <h3>Comprehensive Security Testing</h3>
+            <p class="engagement-text">Deeper penetration testing for one or more applications, APIs, or networks. Good for products that are ready for a full review.</p>
+            <ul class="engagement-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Multiple targets and test types</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Manual penetration testing</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Detailed technical report</li>
+            </ul>
+            <a class="btn btn-outline btn-sm engagement-btn" href="#project-inquiry" data-service="Comprehensive Security Testing">Request a Quote <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </article>
+
+          <article class="engagement-card glass card-hover" data-reveal style="--d:140ms">
+            <span class="engagement-icon" aria-hidden="true"><svg class="icon"><use href="#i-refresh"/></svg></span>
+            <h3>Retesting and Validation</h3>
+            <p class="engagement-text">A retest of findings from an earlier assessment or report. Good after your developers have applied fixes.</p>
+            <ul class="engagement-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Retest of agreed findings</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Status for each finding</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Short retest summary</li>
+            </ul>
+            <a class="btn btn-outline btn-sm engagement-btn" href="#project-inquiry" data-service="Retesting and Validation">Request a Quote <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </article>
+
+          <article class="engagement-card glass card-hover" data-reveal style="--d:210ms">
+            <span class="engagement-icon" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span>
+            <h3>Custom Security Assessment</h3>
+            <p class="engagement-text">A scope built around your needs, such as a mix of web, mobile, API, and network testing, or support around a release.</p>
+            <ul class="engagement-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Scope agreed with you</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Test types chosen to fit</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Report and retest options</li>
+            </ul>
+            <a class="btn btn-outline btn-sm engagement-btn" href="#project-inquiry" data-service="Custom Security Assessment">Request a Quote <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CERTIFICATIONS ================= -->
+    <section id="certifications" class="section section-alt" aria-labelledby="certifications-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-kicker"><span class="k-num">08</span> Certifications</p>
           <h2 id="certifications-title" class="section-title">Always learning. <span class="grad-text">Certified.</span></h2>
           <p class="section-sub">Focused training in Android and iOS application security, cybersecurity, and privacy.</p>
         </header>
@@ -776,10 +1111,10 @@
     </section>
 
     <!-- ================= EDUCATION & ACHIEVEMENTS ================= -->
-    <section id="education" class="section section-alt" aria-labelledby="education-title">
+    <section id="education" class="section" aria-labelledby="education-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="section-kicker"><span class="k-num">06</span> Education &amp; Achievements</p>
+          <p class="section-kicker"><span class="k-num">09</span> Education &amp; Achievements</p>
           <h2 id="education-title" class="section-title">Education &amp; <span class="grad-text">achievements.</span></h2>
           <p class="section-sub">The academic path behind my security career.</p>
         </header>
@@ -829,10 +1164,10 @@
     </section>
 
     <!-- ================= CONTACT ================= -->
-    <section id="contact" class="section" aria-labelledby="contact-title">
+    <section id="contact" class="section section-alt" aria-labelledby="contact-title">
       <div class="container">
         <header class="section-head" data-reveal>
-          <p class="section-kicker"><span class="k-num">07</span> Contact</p>
+          <p class="section-kicker"><span class="k-num">10</span> Contact</p>
           <h2 id="contact-title" class="section-title">Let's build something <span class="grad-text">secure.</span></h2>
           <p class="section-sub">Have a role, a project, or a security question? Send a message or reach out directly.</p>
         </header>
@@ -899,6 +1234,109 @@
             <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
 
             <a class="btn btn-outline fallback-mail" id="fallback-mail" href="mailto:nnandhana96@gmail.com" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Open in email app
+            </a>
+          </form>
+        </div>
+
+        <div class="inquiry-block" id="project-inquiry">
+          <div class="inquiry-aside" data-reveal>
+            <p class="section-kicker"><span class="k-num">Freelance</span> Project Inquiry</p>
+            <h3 class="inquiry-title">Tell me about your <span class="grad-text">security project.</span></h3>
+            <p class="inquiry-text">Share the target, the service you need, and your expected timeline. I will review the details and reply by email with scope questions and a quote.</p>
+            <ul class="inquiry-points">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Scope and written authorization before any testing</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Findings with risk, impact, and fix steps</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Retesting after your team applies fixes</li>
+            </ul>
+            <a class="inquiry-mail glass card-hover" href="mailto:nnandhana96@gmail.com">
+              <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
+              <span class="contact-text"><small>Prefer email?</small><strong>nnandhana96@gmail.com</strong></span>
+            </a>
+          </div>
+
+          <form class="contact-form glass inquiry-form" id="inquiry-form" novalidate data-reveal style="--d:100ms">
+            <h3 class="form-title">Freelance project inquiry</h3>
+            <p class="form-sub" id="inquiry-sub">Fill in the fields below and press Send Inquiry.</p>
+            <p class="prefill-note" id="prefill-note" role="status" aria-live="polite" hidden></p>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="inq-name">Full Name</label>
+                <input id="inq-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="Your full name" aria-describedby="err-inq-name">
+                <p class="field-error" id="err-inq-name"></p>
+              </div>
+              <div class="field">
+                <label for="inq-email">Email Address</label>
+                <input id="inq-email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@example.com" aria-describedby="err-inq-email">
+                <p class="field-error" id="err-inq-email"></p>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="inq-company">Company Name <span class="optional">(optional)</span></label>
+                <input id="inq-company" name="company" type="text" autocomplete="organization" maxlength="100" placeholder="Your company or team">
+              </div>
+              <div class="field">
+                <label for="inq-service">Service Required</label>
+                <select id="inq-service" name="service" required aria-describedby="err-inq-service">
+                  <option value="">Select a service</option>
+                  <optgroup label="Security Testing Services">
+                    <option value="Web Application Penetration Testing">Web Application Penetration Testing</option>
+                    <option value="Android &amp; iOS Application Security Testing">Android &amp; iOS Application Security Testing</option>
+                    <option value="API Security Testing">API Security Testing</option>
+                    <option value="Network Security Assessment">Network Security Assessment</option>
+                    <option value="Vulnerability Assessment">Vulnerability Assessment</option>
+                    <option value="Security Reporting &amp; Remediation Retesting">Security Reporting &amp; Remediation Retesting</option>
+                  </optgroup>
+                  <optgroup label="Engagement Options">
+                    <option value="Basic Vulnerability Assessment">Basic Vulnerability Assessment</option>
+                    <option value="Comprehensive Security Testing">Comprehensive Security Testing</option>
+                    <option value="Retesting and Validation">Retesting and Validation</option>
+                    <option value="Custom Security Assessment">Custom Security Assessment</option>
+                  </optgroup>
+                  <option value="Not sure yet">Not sure yet</option>
+                </select>
+                <p class="field-error" id="err-inq-service"></p>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="inq-website">Website / Application URL <span class="optional">(optional)</span></label>
+                <input id="inq-website" name="website" type="url" maxlength="300" placeholder="https://example.com" aria-describedby="err-inq-website">
+                <p class="field-error" id="err-inq-website"></p>
+              </div>
+              <div class="field">
+                <label for="inq-timeline">Expected Timeline</label>
+                <select id="inq-timeline" name="timeline" required aria-describedby="err-inq-timeline">
+                  <option value="">Select a timeline</option>
+                  <option value="As soon as possible">As soon as possible</option>
+                  <option value="Within 2-4 weeks">Within 2-4 weeks</option>
+                  <option value="Within 1-2 months">Within 1-2 months</option>
+                  <option value="Flexible / Not sure yet">Flexible / Not sure yet</option>
+                </select>
+                <p class="field-error" id="err-inq-timeline"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="inq-description">Project Description</label>
+              <textarea id="inq-description" name="description" rows="5" required minlength="10" maxlength="3000" placeholder="Describe the application, network, or goal, and what kind of testing you need." aria-describedby="err-inq-description"></textarea>
+              <p class="field-error" id="err-inq-description"></p>
+            </div>
+
+            <!-- Spam trap: people never see this box. Only bots tick it. -->
+            <input class="hp-field" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0;pointer-events:none" type="checkbox" name="botcheck" id="inq-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <button class="btn btn-primary btn-send" type="submit" id="inq-submit">
+              <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span id="inq-submit-label">Send Inquiry</span>
+            </button>
+
+            <div class="form-status" id="inquiry-status" role="status" aria-live="polite"></div>
+
+            <a class="btn btn-outline fallback-mail" id="inquiry-fallback" href="mailto:nnandhana96@gmail.com" hidden>
               <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Open in email app
             </a>
           </form>
